@@ -900,3 +900,23 @@ def rain_description_2(rain_2):
         return "moderate rain"
     else:
         return "heavy rain"
+
+
+# Classes
+
+
+class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+
+
+class Cat:
+    def __init__(self, name, color):
+        self.name = name
+        self.color = color
+
+
+Jerry = Dog(name="Jerry", breed="Labrador")
+
+Jerry.name
