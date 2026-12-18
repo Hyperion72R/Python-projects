@@ -1041,3 +1041,22 @@ class TextProcessor:
 # Chain methods on object
 processor = TextProcessor(text="  Hello, World.  ")
 result = processor.clean().remove_punctuation().text
+
+# super()
+
+
+class Bird(Animal):
+    def __init__(self, name, color):
+        super().__init__(name)
+        self.color = color
+
+    def fly(self):
+        return f"{self.name} is flying"
+
+
+bird = Bird("Rio", "Blue")
+
+print(bird.name)   # Rio
+print(bird.color)  # Blue
+print(bird.eat())  # Rio is eating
+print(bird.fly())  # Rio is flying
