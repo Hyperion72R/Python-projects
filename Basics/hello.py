@@ -1060,3 +1060,14 @@ print(bird.name)   # Rio
 print(bird.color)  # Blue
 print(bird.eat())  # Rio is eating
 print(bird.fly())  # Rio is flying
+
+
+# Checking inheritance and object types
+
+print(isinstance(my_dog, Dog))     # True
+print(isinstance(my_dog, Animal))  # True
+print(isinstance(my_dog, Bird))    # False
+
+print(issubclass(Dog, Animal))     # True
+print(issubclass(Bird, Animal))    # True
+print(issubclass(Dog, Bird))       # False
