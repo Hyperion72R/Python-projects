@@ -1071,3 +1071,33 @@ print(isinstance(my_dog, Bird))    # False
 print(issubclass(Dog, Animal))     # True
 print(issubclass(Bird, Animal))    # True
 print(issubclass(Dog, Bird))       # False
+
+# Extend a parent method using super()
+
+
+class Wolf(Animal):
+    def eat(self):
+        return super().eat() + " meat"
+
+
+wolf = Wolf("Alpha")
+
+print(wolf.eat())  # Alpha is eating meat
+
+
+class Rabbit(Animal):
+    def eat(self):
+        return f"{self.name} is eating carrots"
+
+
+# Same method, different behavior
+
+animals = [Dog("Buddy"), Cat("Tom"), Wolf("Alpha"), Rabbit("Luna")]
+
+for animal in animals:
+    print(animal.eat())
+
+# Buddy is eating
+# Tom is eating fish
+# Alpha is eating meat
+# Luna is eating carrots
