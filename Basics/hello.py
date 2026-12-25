@@ -1092,7 +1092,7 @@ class Rabbit(Animal):
 
 # Same method, different behavior
 
-animals = [Dog("Buddy"), Cat("Tom"), Wolf("Alpha"), Rabbit("Luna")]
+animals = [Dog("Buddy"), Wolf("Alpha"), Rabbit("Luna")]
 
 for animal in animals:
     print(animal.eat())
@@ -1101,3 +1101,17 @@ for animal in animals:
 # Tom is eating fish
 # Alpha is eating meat
 # Luna is eating carrots
+
+
+# Multilevel inheritance
+
+class Puppy(Dog):
+    def play(self):
+        return f"{self.name} is playing"
+
+
+puppy = Puppy("Rocky")
+
+print(puppy.eat())   # Inherited from Animal
+print(puppy.bark())  # Inherited from Dog
+print(puppy.play())  # Defined in Puppy
