@@ -15,6 +15,7 @@ print(response.status_code)
 # VS
 # Multi-line comments
 
+from dotenv import load_dotenv
 import statistics
 import platform
 import os
@@ -1115,3 +1116,13 @@ puppy = Puppy("Rocky")
 print(puppy.eat())   # Inherited from Animal
 print(puppy.bark())  # Inherited from Dog
 print(puppy.play())  # Defined in Puppy
+
+
+load_dotenv()
+
+# Read from environment
+api_key = os.environ.get('API_KEY')
+database = os.environ.get('DATABASE_URL', 'default.db')
+
+print(f"Using database: {api_key}")
+print(f"Using database: {database}")
