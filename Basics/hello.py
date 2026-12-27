@@ -1,6 +1,6 @@
 # Comments
 
-""" 
+"""
 Package test
 
 import requests
@@ -15,6 +15,9 @@ print(response.status_code)
 # VS
 # Multi-line comments
 
+import request
+from datetime import datetime, timedelta
+import datetime
 from dotenv import load_dotenv
 import statistics
 import platform
@@ -23,10 +26,8 @@ import json
 import random
 from math import sqrt, pi
 import math
-test1 = (
-    "TEST 1"
-    "TEST 2"
-)
+
+test1 = "TEST 1TEST 2"
 
 test2 = """
 TEST 1
@@ -46,7 +47,7 @@ dash_quantity = len(full_name)
 
 underscore = long_dash * dash_quantity
 
-full_name_plus_underscore = full_name + '\n'+underscore
+full_name_plus_underscore = full_name + "\n" + underscore
 
 print(full_name_plus_underscore)
 
@@ -122,11 +123,7 @@ my_list.remove(25)
 
 # dictionaries
 
-person = {
-    "name": "Alice",
-    "age": 25,
-    "city": "New York"
-}
+person = {"name": "Alice", "age": 25, "city": "New York"}
 
 
 person["age"] = 30
@@ -159,6 +156,7 @@ uniqe_scores = set(scores)
 
 
 # Functions
+
 
 def greet():
     print("Hello!")
@@ -236,8 +234,9 @@ total = calculate_total(price=100, tax_rate=0.08, discount=10)
 
 # return value from function
 
+
 def add_print(a, b):
-    print(a+b)
+    print(a + b)
 
 
 add_print(a=5, b=10)
@@ -267,7 +266,7 @@ print("interactive session vs terminal")
 
 # add_print is visible in the terminal
 def add_print(a, b):
-    print(a+b)
+    print(a + b)
 
 
 print_result = add_print(a=5, b=10)
@@ -276,7 +275,7 @@ print_result = add_print(a=5, b=10)
 
 # add_return is not visible in the terminal
 def add_return(a, b):
-    return a+b
+    return a + b
 
 
 result = add_return(a=5, b=10)
@@ -310,6 +309,7 @@ def simple_function():
     last_number = numbers[-1]
     return first_number, last_number
 
+
 # f = first_number
 # l = last_number
 
@@ -321,11 +321,13 @@ f, l = simple_function()
 
 def get_greeting_print(name):
     print(f"Hello {name}!")
+
+
 # Just displays
 
 
 def get_greeting_return(name):
-    return (f"Hello {name}!")
+    return f"Hello {name}!"
 
 
 get_greeting_print("Anna")
@@ -404,7 +406,7 @@ def list_files(path=".", count=True):
 
     files = sorted(os.listdir(path))
 
-# optional count parameter
+    # optional count parameter
     if count:
         return files, len(files)
 
@@ -420,6 +422,7 @@ print(list_files())
 # import os
 
 # Add try/except to handle OSError
+
 
 def file_exists(filename):
     try:
@@ -455,6 +458,7 @@ print(file_size_check("test"))
 # If os.name is "nt", it replaces it with a more descriptive Windows name.
 # When run directly, the script prints this information.
 
+
 def system_name():
     """
     Returns basic information about the operating system.
@@ -466,7 +470,7 @@ def system_name():
     return {
         "os_name": os_name,
         "system": platform.system(),
-        "release": platform.release()
+        "release": platform.release(),
     }
 
 
@@ -505,7 +509,7 @@ def basic_statistics(numbers):
         "mode": mode_value,
         "min": min(numbers),
         "max": max(numbers),
-        "std_dev": round(statistics.stdev(numbers), 2) if len(numbers) > 1 else 0
+        "std_dev": round(statistics.stdev(numbers), 2) if len(numbers) > 1 else 0,
     }
 
 
@@ -520,6 +524,7 @@ for key, value in result.items():
 
 
 # Prime number func
+
 
 def is_prime(number=None):
     # If no number is provided, return a friendly message
@@ -538,17 +543,17 @@ def is_prime(number=None):
     # If the number has any divisor in this range, it is not prime.
     # We only check up to sqrt(number) because any larger factor
     # would have a corresponding smaller factor already checked.
-    for i in range(2, int(number ** 0.5) + 1):
-        if number % i == 0:   # Check if 'number' is divisible by i
+    for i in range(2, int(number**0.5) + 1):
+        if number % i == 0:  # Check if 'number' is divisible by i
             return False
 
     return True  # If no divisors were found, the number is prime
 
 
 # Usage examples:
-print(is_prime(7))      # True
-print(is_prime())   # True
-print(is_prime("a"))    # "Please enter a valid integer."
+print(is_prime(7))  # True
+print(is_prime())  # True
+print(is_prime("a"))  # "Please enter a valid integer."
 
 
 # Anomaly Detector
@@ -567,11 +572,11 @@ print("Anomalies:", find_anomalies(dataset))
 
 
 # weather API
-# import requests
+import requests
 
 # Coordinates to get weather data
-latitude = 48.86   # Paris latitude
-longitude = 2.36   # Paris longitude
+latitude = 48.86  # Paris latitude
+longitude = 2.36  # Paris longitude
 
 # API URL with our parameters
 url = f"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m"
@@ -593,9 +598,10 @@ print(f"Temperature in Paris: {temperature}°C")
 
 def get_weather(latitude, longitude):
     response = requests.get(
-        f"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m,wind_speed_10m")
+        f"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m,wind_speed_10m"
+    )
     data = response.json()
-    return data['current']['temperature_2m']
+    return data["current"]["temperature_2m"]
 
 
 # Get temperature for different cities
@@ -611,11 +617,7 @@ print(f"Tokyo: {tokyo_temp}°C")
 
 temps = {}
 
-cities = {
-    "Paris": (48.85, 2.35),
-    "London": (51.50, -0.12),
-    "Tokyo": (35.68, 139.69)
-}
+cities = {"Paris": (48.85, 2.35), "London": (51.50, -0.12), "Tokyo": (35.68, 139.69)}
 
 # Loop through each city, fetch its temperature, store results,
 # then find and print the city with the highest temperature
@@ -801,10 +803,13 @@ print(f"Difference: {diff}°C")
 
 # _______________________________________________________________________________
 
-# import requests
 
 # __________________________
 # Weather for cities (Open-Meteo) - Improved version
+
+
+import requests
+
 
 def get_weather_details_2(lat_2, lon_2):
     # Fetch weather data from Open-Meteo API using latitude and longitude
@@ -814,12 +819,12 @@ def get_weather_details_2(lat_2, lon_2):
         "&current=temperature_2m,wind_speed_10m,weather_code,precipitation"
     )
     data_2 = response_2.json()
-# Extract and return selected current weather metrics
+    # Extract and return selected current weather metrics
     return {
         "temp_2": data_2["current"]["temperature_2m"],
         "wind_2": data_2["current"]["wind_speed_10m"],
         "code_2": data_2["current"]["weather_code"],
-        "rain_2": data_2["current"]["precipitation"]
+        "rain_2": data_2["current"]["precipitation"],
     }
 
 
@@ -864,28 +869,27 @@ for city_2, (lat_2, lon_2) in cities_2.items():
 warsaw_2 = weather_2["Warsaw"]
 print("Warsaw")
 print(
-    f"Temperature: {warsaw_2['temp_2']}°C ({weather_description_2(warsaw_2['temp_2'])})")
-print(
-    f"Wind: {warsaw_2['wind_2']} km/h ({wind_description_2(warsaw_2['wind_2'])})")
+    f"Temperature: {warsaw_2['temp_2']}°C ({weather_description_2(warsaw_2['temp_2'])})"
+)
+print(f"Wind: {warsaw_2['wind_2']} km/h ({wind_description_2(warsaw_2['wind_2'])})")
 print()
 
-print(
-    f"Wind: {warsaw_2['wind_2']} km/h ({wind_description_2(warsaw_2['wind_2'])})")
+print(f"Wind: {warsaw_2['wind_2']} km/h ({wind_description_2(warsaw_2['wind_2'])})")
 
 gizycko_2 = weather_2["Gizycko"]
 print("Gizycko")
 print(
-    f"Temperature: {gizycko_2['temp_2']}°C ({weather_description_2(gizycko_2['temp_2'])})")
-print(
-    f"Wind: {gizycko_2['wind_2']} km/h ({wind_description_2(gizycko_2['wind_2'])})")
+    f"Temperature: {gizycko_2['temp_2']}°C ({weather_description_2(gizycko_2['temp_2'])})"
+)
+print(f"Wind: {gizycko_2['wind_2']} km/h ({wind_description_2(gizycko_2['wind_2'])})")
 print()
 
 zabrze_2 = weather_2["Zabrze"]
 print("Zabrze")
 print(
-    f"Temperature: {zabrze_2['temp_2']}°C ({weather_description_2(zabrze_2['temp_2'])})")
-print(
-    f"Wind: {zabrze_2['wind_2']} km/h ({wind_description_2(zabrze_2['wind_2'])})")
+    f"Temperature: {zabrze_2['temp_2']}°C ({weather_description_2(zabrze_2['temp_2'])})"
+)
+print(f"Wind: {zabrze_2['wind_2']} km/h ({wind_description_2(zabrze_2['wind_2'])})")
 print()
 
 # ==========================
@@ -939,8 +943,8 @@ dev_config = APIConfig("sk-dev-key", max_tokens=50)
 prod_config = APIConfig(api_key="sk-prod-key", model="gpt-4", max_tokens=1000)
 
 # Access the configuration
-print(dev_config.model)        # gpt-3.5-turbo
-print(prod_config.model)       # gpt-4
+print(dev_config.model)  # gpt-3.5-turbo
+print(prod_config.model)  # gpt-4
 print(prod_config.max_tokens)  # 1000
 
 
@@ -1004,6 +1008,7 @@ class Animal:
     def sleep(self):
         return f"{self.name} is sleeping"
 
+
 # Child class - specific animal
 
 
@@ -1018,11 +1023,11 @@ my_dog = Dog("Buddy")
 my_dog2 = Dog(name="Max")
 
 # Dog can do animal things (inherited)
-print(my_dog.eat())    # Buddy is eating
+print(my_dog.eat())  # Buddy is eating
 print(my_dog.sleep())  # Buddy is sleeping
 
 # Dog can also do dog things
-print(my_dog.bark())   # Buddy says woof!
+print(my_dog.bark())  # Buddy says woof!
 
 
 # Class bundles data and methods
@@ -1057,7 +1062,7 @@ class Bird(Animal):
 
 bird = Bird("Rio", "Blue")
 
-print(bird.name)   # Rio
+print(bird.name)  # Rio
 print(bird.color)  # Blue
 print(bird.eat())  # Rio is eating
 print(bird.fly())  # Rio is flying
@@ -1065,13 +1070,13 @@ print(bird.fly())  # Rio is flying
 
 # Checking inheritance and object types
 
-print(isinstance(my_dog, Dog))     # True
+print(isinstance(my_dog, Dog))  # True
 print(isinstance(my_dog, Animal))  # True
-print(isinstance(my_dog, Bird))    # False
+print(isinstance(my_dog, Bird))  # False
 
-print(issubclass(Dog, Animal))     # True
-print(issubclass(Bird, Animal))    # True
-print(issubclass(Dog, Bird))       # False
+print(issubclass(Dog, Animal))  # True
+print(issubclass(Bird, Animal))  # True
+print(issubclass(Dog, Bird))  # False
 
 # Extend a parent method using super()
 
@@ -1106,6 +1111,7 @@ for animal in animals:
 
 # Multilevel inheritance
 
+
 class Puppy(Dog):
     def play(self):
         return f"{self.name} is playing"
@@ -1113,7 +1119,7 @@ class Puppy(Dog):
 
 puppy = Puppy("Rocky")
 
-print(puppy.eat())   # Inherited from Animal
+print(puppy.eat())  # Inherited from Animal
 print(puppy.bark())  # Inherited from Dog
 print(puppy.play())  # Defined in Puppy
 
@@ -1121,8 +1127,29 @@ print(puppy.play())  # Defined in Puppy
 load_dotenv()
 
 # Read from environment
-api_key = os.environ.get('API_KEY')
-database = os.environ.get('DATABASE_URL', 'default.db')
+api_key = os.environ.get("API_KEY")
+database = os.environ.get("DATABASE_URL", "default.db")
 
 print(f"Using database: {api_key}")
 print(f"Using database: {database}")
+
+
+# Ruff test
+
+
+def calculate_total(items):
+    total = 0
+    for item in items:
+        total += item["price"] * item["quantity"]
+    return total
+
+
+shopping_cart = [
+    {
+        "name": "apple",
+        "price": 0.5,
+        "quantity": 6,
+    },
+    {"name": "banana", "price": 0.3, "quantity": 8},
+]
+print(calculate_total(shopping_cart))
