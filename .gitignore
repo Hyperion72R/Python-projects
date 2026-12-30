@@ -1,0 +1,7 @@
+# Local editor history
+.history/
+
+# Local environment files
+.env
+.env.*
+!.env.example
